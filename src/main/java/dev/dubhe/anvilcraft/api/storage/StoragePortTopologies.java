@@ -194,10 +194,8 @@ public final class StoragePortTopologies {
         BlockPos core = cores.size() == 1 ? cores.getFirst() : null;
         UUID id = core == null ? null : coreIds.get(core);
         Map<PortKind, Set<BlockPos>> portsByKind = new EnumMap<>(PortKind.class);
+        // 同一组件的所有端口共享快照，排除扫描起点会让整合器漏读率先发起扫描的端口。
         for (BlockPos pos : ports) {
-            if (pos.equals(seed)) {
-                continue;
-            }
             PortKind kind = portKindOf(level.getBlockEntity(pos));
             if (kind != null) {
                 portsByKind.computeIfAbsent(kind, ignored -> new LinkedHashSet<>()).add(pos);
